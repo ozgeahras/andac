@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { BekciError, checkMeta, quiet, ratchet, withStory } from '../src/index.js';
+import { AndacError, checkMeta, quiet, ratchet, withStory } from '../src/index.js';
 
 const meta = { born: '2026-11-30', story: 'The age gate brought the 2.61 MB register back onto the league pages.' };
 
@@ -11,8 +11,8 @@ describe('withStory', () => {
       throw original;
     });
     assert.throws(check, (error) => {
-      assert.ok(error instanceof BekciError);
-      assert.match(error.message, /^bekçi, born 2026-11-30: The age gate/);
+      assert.ok(error instanceof AndacError);
+      assert.match(error.message, /^andaç, born 2026-11-30: The age gate/);
       assert.match(error.message, /expected 7\.40 MB/);
       assert.equal(error.cause, original);
       return true;
@@ -25,7 +25,7 @@ describe('withStory', () => {
     assert.equal(withStory(meta, (a, b) => a + b)(2, 3), 5);
   });
 
-  it('refuses a bekçi without its past', () => {
+  it('refuses an andaç without its past', () => {
     assert.throws(() => checkMeta({ born: '2026-11-30', story: ' ' }), /story/);
     assert.throws(() => checkMeta({ born: 'last week', story: 'x' }), /born/);
     assert.throws(() => checkMeta({ born: '2099-01-01', story: 'x' }), /future/);

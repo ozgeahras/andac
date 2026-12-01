@@ -1,16 +1,16 @@
-// ESLint plugin for bekçiler (flat config, ESLint 9).
+// ESLint plugin for andaçlar (flat config, ESLint 9).
 //
 //   // eslint.config.js
-//   import bekci from '@ozgeahras/bekci/eslint';
+//   import andac from '@ozgeahras/andac/eslint';
 //   export default [
-//     { files: ['**/*.test.{js,ts}'], ...bekci.configs.recommended },
+//     { files: ['**/*.test.{js,ts}'], ...andac.configs.recommended },
 //   ];
 //
-// Two rules, both from BEKCI.md:
+// Two rules, both from the definition:
 // - story-first: "Put the story first, then the check." The comments before
 //   the first test of a file (or before every test, with scope "test") must
 //   name the incident's date, say enough, and state a measured number.
-// - dated-skip: "A red bekçi is fixed, not silenced. Loosening one (a case
+// - dated-skip: "A red andaç is fixed, not silenced. Loosening one (a case
 //   skipped) needs its own dated line saying why."
 
 import { findDate, readStory } from '../story.js';
@@ -46,7 +46,7 @@ const storyFirst = {
   meta: {
     type: 'problem',
     docs: {
-      description: 'A bekçi starts with its story: the date of the failure, what broke and the measured number.',
+      description: 'An andaç starts with its story: the date of the failure, what broke and the measured number.',
     },
     schema: [
       {
@@ -61,7 +61,7 @@ const storyFirst = {
       },
     ],
     messages: {
-      story: 'bekçi story: {{problems}}.',
+      story: 'andaç story: {{problems}}.',
     },
   },
   create(context) {
@@ -79,7 +79,7 @@ const storyFirst = {
       CallExpression(node) {
         const name = rootName(node.callee);
         if (!name || !names.has(name)) return;
-        // Tests, not groups: BEKCI.md puts the story above the `it`, which in
+        // Tests, not groups: The definition puts the story above the `it`, which in
         // most files sits inside a describe. Read on the repository this came
         // from (1 December 2026, 965 test files), counting the describe as the
         // first test failed 43 files whose story sat above their `it`.
@@ -103,11 +103,11 @@ const datedSkip = {
   meta: {
     type: 'problem',
     docs: {
-      description: 'A skipped bekçi needs a dated line saying why: a red bekçi is fixed, not silenced.',
+      description: 'A skipped andaç needs a dated line saying why: a red andaç is fixed, not silenced.',
     },
     schema: [],
     messages: {
-      skip: 'A skipped bekçi needs its own dated comment saying why it is skipped (BEKCI.md: loosening one needs a dated line).',
+      skip: 'A skipped andaç needs its own dated comment saying why it is skipped (the definition: loosening one needs a dated line).',
     },
   },
   create(context) {
@@ -131,14 +131,14 @@ const datedSkip = {
 };
 
 const plugin = {
-  meta: { name: '@ozgeahras/bekci', version: VERSION },
+  meta: { name: '@ozgeahras/andac', version: VERSION },
   rules: { 'story-first': storyFirst, 'dated-skip': datedSkip },
   configs: {},
 };
 
 plugin.configs.recommended = {
-  plugins: { bekci: plugin },
-  rules: { 'bekci/story-first': 'error', 'bekci/dated-skip': 'error' },
+  plugins: { andac: plugin },
+  rules: { 'andac/story-first': 'error', 'andac/dated-skip': 'error' },
 };
 
 export default plugin;

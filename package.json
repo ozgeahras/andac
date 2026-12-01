@@ -1,7 +1,7 @@
 {
-  "name": "@ozgeahras/bekci",
+  "name": "@ozgeahras/andac",
   "version": "0.1.0",
-  "description": "bekçi: tests that remember why they exist. A lint rule that keeps the incident's date and story at the top of a guard test, helpers for ratchet and quiet guards, and a count of how many of your tests remember.",
+  "description": "andaç: tests that remember why they exist. A lint rule that keeps the incident's date and story at the top of a guard test, helpers for ratchet and quiet guards, and a count of how many of your tests remember.",
   "type": "module",
   "exports": {
     ".": {
@@ -11,7 +11,7 @@
     "./eslint": "./src/eslint/index.js"
   },
   "bin": {
-    "bekci": "./src/cli.js"
+    "andac": "./src/cli.js"
   },
   "files": [
     "src",
@@ -37,8 +37,8 @@
     "test": "node --test test/*.test.js"
   },
   "keywords": [
-    "bekci",
-    "bekçi",
+    "andac",
+    "andaç",
     "testing",
     "regression",
     "guard",

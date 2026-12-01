@@ -65,6 +65,6 @@ describe('the plugin', () => {
   it('carries the package version and a recommended config with both rules', () => {
     const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
     assert.equal(plugin.meta.version, pkg.version);
-    assert.deepEqual(Object.keys(plugin.configs.recommended.rules), ['bekci/story-first', 'bekci/dated-skip']);
+    assert.deepEqual(Object.keys(plugin.configs.recommended.rules), ['andac/story-first', 'andac/dated-skip']);
   });
 });

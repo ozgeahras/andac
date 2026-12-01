@@ -31,9 +31,9 @@ describe('reading the date of a story', () => {
   });
 
   /**
-   * 1 December 2026: the first run of `bekci count` on the repository this
+   * 1 December 2026: the first run of `andac count` on the repository this
    * package came from read 749 dated test files where the measure behind
-   * BEKCI.md read 746. All 3 extra files held a 1990s date and no story: two
+   * the definition page read 746. All 3 extra files held a 1990s date and no story: two
    * birth dates ("28 October 1991") and two ISO fixtures ("1998-10-16",
    * "1990-01-01"). A fixture's date is not an incident's.
    *

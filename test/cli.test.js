@@ -7,10 +7,10 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { count, hasDatedHeader } from '../src/cli.js';
 
-describe('bekci count', () => {
+describe('andac count', () => {
   let root;
   before(() => {
-    root = mkdtempSync(join(tmpdir(), 'bekci-count-'));
+    root = mkdtempSync(join(tmpdir(), 'andac-count-'));
     mkdirSync(join(root, 'src'));
     mkdirSync(join(root, 'node_modules', 'dep'), { recursive: true });
     writeFileSync(join(root, 'src', 'a.test.ts'), "// 30 November 2026: 3 pages broke.\nit('a', () => {});\n");

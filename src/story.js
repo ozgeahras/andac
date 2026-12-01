@@ -1,7 +1,7 @@
-// Reading a bekçi's story: the date of the incident and the words around it.
+// Reading an andaç's story: the date of the incident and the words around it.
 //
-// A bekçi carries the date and the story of the failure it was born from
-// (BEKCI.md). People write that date three ways in the repository this
+// An andaç carries the date and the story of the failure it was born from
+// (the definition). People write that date three ways in the repository this
 // package came from: ISO ("2026-11-30"), English ("30 November 2026") and
 // Turkish ("30 Kasım 2026"). All three are read here, and nothing else is
 // guessed: "last week" or "Nov 30" is not a date a reader a year later can use.
@@ -75,9 +75,9 @@ export function isoDay(date) {
 /**
  * What a story says and what it lacks.
  *
- * - `date`: the first date it names (the incident's, by the BEKCI.md rule).
+ * - `date`: the first date it names (the incident's, by the definition's rule).
  * - `words`: how many words it has besides comment markers.
- * - `hasNumber`: whether it states a number other than its dates; a bekçi is
+ * - `hasNumber`: whether it states a number other than its dates; an andaç is
  *   born from a failure "measured with a number".
  * - `problems`: what a reviewer would send back, in plain words. Empty means
  *   the story is enough.

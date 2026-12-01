@@ -1,14 +1,14 @@
-// bekçi: tests that remember why they exist.
+// andaç: tests that remember why they exist.
 //
-// Term and idea: Özge Ahras, 30 November 2026.
-// Implementation: WomanLeagues Engineering.
+// The term was proposed by an AI (Ada, the WomanLeagues engineering session)
+// and chosen by Özge Ahras: bekçi on 30 November 2026, andaç on 1 December.
 //
-// A bekçi is a permanent check born from one real, measured failure. It
+// An andaç is a permanent check born from one real, measured failure. It
 // carries the date and the story of that failure in its own text, and it
 // fails the day that failure becomes possible again, whoever makes the change.
 //
 // The story itself lives in a comment above the check, where the lint rule
-// `bekci/story-first` keeps it. These helpers are for the moment a bekçi goes
+// `andac/story-first` keeps it. These helpers are for the moment an andaç goes
 // red: the failure message then starts with the story, so whoever broke it
 // reads why the check exists before reading what it compared. They work with
 // any test runner, because they only throw.
@@ -17,28 +17,28 @@ import { findDate, isoDay } from './story.js';
 
 export { findDate, findDates, readStory, isoDay } from './story.js';
 
-/** The error a bekçi throws. `born` and `story` are kept for reporters. */
-export class BekciError extends Error {
+/** The error an andaç throws. `born` and `story` are kept for reporters. */
+export class AndacError extends Error {
   constructor(meta, message, options) {
-    super(`bekçi, born ${meta.born}: ${meta.story}\n${message}`, options);
-    this.name = 'BekciError';
+    super(`andaç, born ${meta.born}: ${meta.story}\n${message}`, options);
+    this.name = 'AndacError';
     this.born = meta.born;
     this.story = meta.story;
   }
 }
 
 /**
- * Fails fast on a bekçi without its past: the date must be a real day, not in
+ * Fails fast on an andaç without its past: the date must be a real day, not in
  * the future, and the story must say something.
  * @param {{ born: string, story: string }} meta
  */
 export function checkMeta(meta) {
   if (!meta || typeof meta.story !== 'string' || !meta.story.trim()) {
-    throw new TypeError('bekçi: `story` is required: what broke, the measured number, why');
+    throw new TypeError('andaç: `story` is required: what broke, the measured number, why');
   }
   const date = typeof meta.born === 'string' ? findDate(meta.born) : null;
-  if (!date) throw new TypeError(`bekçi: \`born\` must be the incident's date ("2026-11-30" or "30 November 2026"), got ${JSON.stringify(meta.born)}`);
-  if (date.getTime() > Date.now()) throw new TypeError(`bekçi: \`born\` ${isoDay(date)} is in the future`);
+  if (!date) throw new TypeError(`andaç: \`born\` must be the incident's date ("2026-11-30" or "30 November 2026"), got ${JSON.stringify(meta.born)}`);
+  if (date.getTime() > Date.now()) throw new TypeError(`andaç: \`born\` ${isoDay(date)} is in the future`);
   return date;
 }
 
@@ -59,12 +59,12 @@ export function checkMeta(meta) {
 export function withStory(meta, check) {
   checkMeta(meta);
   const wrap = (error) => {
-    if (error instanceof BekciError) return error;
+    if (error instanceof AndacError) return error;
     const message = error instanceof Error ? error.message : String(error);
-    return new BekciError(meta, message, { cause: error });
+    return new AndacError(meta, message, { cause: error });
   };
   return /** @type {F} */ (
-    function bekci(...args) {
+    function andac(...args) {
       let result;
       try {
         result = check.apply(this, args);
@@ -82,7 +82,7 @@ export function withStory(meta, check) {
 }
 
 /**
- * A ratchet bekçi (mandallı bekçi): a count that may only fall.
+ * A ratchet andaç (mandallı andaç): a count that may only fall.
  *
  * Throws when `actual` is above `ceiling` (a new case came in). With `strict`
  * (the default) it also throws when `actual` fell below `ceiling`, asking for
@@ -95,19 +95,19 @@ export function withStory(meta, check) {
 export function ratchet(meta, { actual, ceiling, strict = true }) {
   checkMeta(meta);
   if (!Number.isFinite(actual) || !Number.isFinite(ceiling)) {
-    throw new TypeError('bekçi ratchet: `actual` and `ceiling` must be numbers');
+    throw new TypeError('andaç ratchet: `actual` and `ceiling` must be numbers');
   }
   if (actual > ceiling) {
-    throw new BekciError(meta, `The count is ${actual}, above the ceiling ${ceiling}. A ratchet only falls: fix the new case instead of raising the ceiling.`);
+    throw new AndacError(meta, `The count is ${actual}, above the ceiling ${ceiling}. A ratchet only falls: fix the new case instead of raising the ceiling.`);
   }
   if (strict && actual < ceiling) {
-    throw new BekciError(meta, `The count fell to ${actual}. Lower the ceiling from ${ceiling} to ${actual} so it cannot climb back.`);
+    throw new AndacError(meta, `The count fell to ${actual}. Lower the ceiling from ${ceiling} to ${actual} so it cannot climb back.`);
   }
   return actual;
 }
 
 /**
- * A quiet bekçi (sessiz bekçi): a known gap that was read and is shown grey,
+ * A quiet andaç (sessiz andaç): a known gap that was read and is shown grey,
  * not red, until a set day; after that day it is red again, so somebody looks
  * again instead of the gap becoming furniture.
  *
@@ -120,11 +120,11 @@ export function ratchet(meta, { actual, ceiling, strict = true }) {
 export function quiet(meta, { until, today = new Date() }) {
   checkMeta(meta);
   const end = typeof until === 'string' ? findDate(until) : null;
-  if (!end) throw new TypeError(`bekçi quiet: \`until\` must be a date, got ${JSON.stringify(until)}`);
+  if (!end) throw new TypeError(`andaç quiet: \`until\` must be a date, got ${JSON.stringify(until)}`);
   const day = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
   const daysLeft = Math.round((end.getTime() - day) / 86_400_000);
   if (daysLeft < 0) {
-    throw new BekciError(meta, `The quiet period ended on ${isoDay(end)}, ${-daysLeft} day(s) ago. Read the gap again: fix it, or set a new date with a dated line saying why.`);
+    throw new AndacError(meta, `The quiet period ended on ${isoDay(end)}, ${-daysLeft} day(s) ago. Read the gap again: fix it, or set a new date with a dated line saying why.`);
   }
   return { quiet: true, daysLeft };
 }

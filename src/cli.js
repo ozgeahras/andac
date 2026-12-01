@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// bekci count [dir] [--json] [--undated]
+// andac count [dir] [--json] [--undated]
 //
 // How many of a repository's test files remember why they exist: a test file
 // counts when a date ("2026-11-30", "30 November 2026", "30 Kasım 2026")
@@ -48,7 +48,7 @@ export function count(root) {
 function main(argv) {
   const [command = 'count', ...rest] = argv;
   if (command !== 'count') {
-    console.error('usage: bekci count [dir] [--json] [--undated]');
+    console.error('usage: andac count [dir] [--json] [--undated]');
     return 2;
   }
   const dir = rest.find((a) => !a.startsWith('--')) ?? '.';
