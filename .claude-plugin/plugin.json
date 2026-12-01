@@ -1,0 +1,8 @@
+{
+  "name": "bekci",
+  "version": "0.1.0",
+  "description": "bekçi: when Claude fixes a real, measured failure, it leaves a permanent check that carries the failure's date and story, and it never silences one that goes red. Term and idea: Özge Ahras.",
+  "author": {
+    "name": "Özge Ahras"
+  }
+}

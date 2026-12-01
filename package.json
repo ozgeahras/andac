@@ -1,0 +1,53 @@
+{
+  "name": "@ozgeahras/bekci",
+  "version": "0.1.0",
+  "description": "bekçi: tests that remember why they exist. A lint rule that keeps the incident's date and story at the top of a guard test, helpers for ratchet and quiet guards, and a count of how many of your tests remember.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./eslint": "./src/eslint/index.js"
+  },
+  "bin": {
+    "bekci": "./src/cli.js"
+  },
+  "files": [
+    "src",
+    "skills",
+    ".claude-plugin",
+    "README.md",
+    "README.tr.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "peerDependencies": {
+    "eslint": ">=9"
+  },
+  "peerDependenciesMeta": {
+    "eslint": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "bekci",
+    "bekçi",
+    "testing",
+    "regression",
+    "guard",
+    "incident",
+    "eslint-plugin",
+    "claude-code"
+  ],
+  "author": "Özge Ahras",
+  "contributors": [
+    "WomanLeagues Engineering"
+  ],
+  "license": "MIT"
+}
