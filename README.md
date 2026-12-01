@@ -63,7 +63,7 @@ bekçi is never deleted without reading its story.
 npm install --save-dev @ozgeahras/bekci
 ```
 
-Node 18.17 or later. No runtime dependencies; ESLint 9 is an optional peer
+Node 20 or later. No runtime dependencies; ESLint 9 is an optional peer
 for the lint rules.
 
 ## Kinds, and the helpers for them

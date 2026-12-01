@@ -58,7 +58,7 @@ satırı olur. Bir bekçi hikâyesi okunmadan silinmez.
 npm install --save-dev @ozgeahras/bekci
 ```
 
-Node 18.17 ya da üstü. Çalışma anında bağımlılığı yok; lint kuralları için
+Node 20 ya da üstü. Çalışma anında bağımlılığı yok; lint kuralları için
 ESLint 9 isteğe bağlı.
 
 ## Türler ve yardımcılar
