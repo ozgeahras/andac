@@ -50,5 +50,16 @@
   "contributors": [
     "WomanLeagues Engineering"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ozgeahras/andac.git"
+  },
+  "homepage": "https://github.com/ozgeahras/andac#readme",
+  "bugs": {
+    "url": "https://github.com/ozgeahras/andac/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }
