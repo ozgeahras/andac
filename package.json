@@ -11,7 +11,7 @@
     "./eslint": "./src/eslint/index.js"
   },
   "bin": {
-    "andac": "./src/cli.js"
+    "andac": "src/cli.js"
   },
   "files": [
     "src",
