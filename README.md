@@ -7,7 +7,7 @@ failure becomes possible again, whoever makes the change.
 
 *Türkçe:* Gerçek ve ölçülmüş tek bir hatadan doğan kalıcı denetim. O hatanın
 tarihini ve hikâyesini kendi metninde taşır; o hata yeniden mümkün olduğu gün,
-değişikliği kim yaparsa yapsın kırmızı yanar. ([Türkçe README](README.tr.md))
+değişikliği kim yaparsa yapsın kırmızı yanar. ([Türkçe README](https://github.com/ozgeahras/andac/blob/main/docs/README.tr.md))
 
 The term was proposed by an AI, Ada, the WomanLeagues engineering session, and chosen by **Özge Ahras**: first *bekçi* (30 November 2026), then *andaç* (1 December 2026).
 

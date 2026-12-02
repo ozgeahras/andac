@@ -1,6 +1,6 @@
 {
   "name": "@ozgeahras/andac",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "andaç: tests that remember why they exist. A lint rule that keeps the incident's date and story at the top of a guard test, helpers for ratchet and quiet guards, and a count of how many of your tests remember.",
   "type": "module",
   "exports": {
@@ -18,7 +18,6 @@
     "skills",
     ".claude-plugin",
     "README.md",
-    "README.tr.md",
     "CHANGELOG.md",
     "LICENSE"
   ],

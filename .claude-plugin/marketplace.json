@@ -9,7 +9,7 @@
       "name": "andac",
       "source": "./",
       "description": "andaç: when Claude fixes a real, measured failure, it leaves a permanent check that carries the failure's date and story, and it never silences one that goes red.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "Özge Ahras"
       },

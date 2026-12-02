@@ -13,9 +13,12 @@
 // - dated-skip: "A red andaç is fixed, not silenced. Loosening one (a case
 //   skipped) needs its own dated line saying why."
 
+import { createRequire } from 'node:module';
 import { findDate, readStory } from '../story.js';
 
-const VERSION = '0.1.0';
+// From package.json, so a release never ships an old number (0.1.1 caught a
+// hand-kept '0.1.0' here, 2 December 2026).
+const { version: VERSION } = createRequire(import.meta.url)('../../package.json');
 const TEST_NAMES = ['it', 'test', 'describe', 'suite'];
 const GROUPS = new Set(['describe', 'suite', 'context']);
 const SKIPS = new Set(['skip', 'skipIf', 'todo', 'fixme']);

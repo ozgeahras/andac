@@ -1,6 +1,6 @@
 {
   "name": "andac",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "andaç: when Claude fixes a real, measured failure, it leaves a permanent check that carries the failure's date and story, and it never silences one that goes red. The term was proposed by an AI and chosen by Özge Ahras.",
   "author": {
     "name": "Özge Ahras"
