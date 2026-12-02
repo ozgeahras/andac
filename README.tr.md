@@ -6,6 +6,8 @@ mümkün olduğu gün, değişikliği kim yaparsa yapsın kırmızı yanar.
 
 Terimi bir yapay zekâ önerdi (Ada, WomanLeagues'in mühendislik oturumu), **Özge Ahras** seçti: önce *bekçi* (30 Kasım 2026), sonra *andaç* (1 Aralık 2026). ([English README](README.md))
 
+Arkasındaki yazı (İngilizce): [andaç: tests that remember why they exist](https://dev.to/ahrasovic/andac-tests-that-remember-why-they-exist-261i) (Aralık 2026).
+
 ## Neden
 
 Test neyin doğru kalması gerektiğini söyler. Andaç bunun nedenini de söyler:

@@ -11,6 +11,8 @@ değişikliği kim yaparsa yapsın kırmızı yanar. ([Türkçe README](README.t
 
 The term was proposed by an AI, Ada, the WomanLeagues engineering session, and chosen by **Özge Ahras**: first *bekçi* (30 November 2026), then *andaç* (1 December 2026).
 
+The essay behind it: [andaç: tests that remember why they exist](https://dev.to/ahrasovic/andac-tests-that-remember-why-they-exist-261i) (December 2026).
+
 ## Why
 
 A test says *what* must hold. An andaç also says *why*: the day it broke, what
