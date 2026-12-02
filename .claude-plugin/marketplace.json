@@ -1,0 +1,20 @@
+{
+  "name": "andac",
+  "owner": {
+    "name": "Özge Ahras"
+  },
+  "description": "andaç's own marketplace: a Claude Code skill that writes a dated, measured story into every guard test it adds, and reads a red guard's story before touching it.",
+  "plugins": [
+    {
+      "name": "andac",
+      "source": "./",
+      "description": "andaç: when Claude fixes a real, measured failure, it leaves a permanent check that carries the failure's date and story, and it never silences one that goes red.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Özge Ahras"
+      },
+      "homepage": "https://github.com/ozgeahras/andac",
+      "license": "MIT"
+    }
+  ]
+}

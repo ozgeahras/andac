@@ -149,6 +149,14 @@ it fixes a real failure, proves it goes red, and reads a red andaç's story
 before touching it. To use the skill in one project, copy `skills/andac` into
 that project's `.claude/skills/`.
 
+Or install it as a plugin from this repository's own marketplace:
+
+```
+/plugin install andac --marketplace ozgeahras/andac
+```
+
+On Claude Code before 2.1.275, add the marketplace first: `/plugin marketplace add ozgeahras/andac`, then `/plugin install andac@andac`.
+
 ## License
 
 MIT © 2026 Özge Ahras
