@@ -5,6 +5,10 @@ name: publish
 # in Turkish, hours after the README and the marketplace changed on GitHub).
 # npm trusted publishing (OIDC): no token is stored here. The package's npm
 # settings name this repository and this workflow file as its trusted publisher.
+# Staged (8 December 2026): the trusted publisher may only stage. A pushed tag
+# places the version on npm unpublished; the maintainer approves it on
+# npmjs.com (or `npm stage approve <id>`) with 2FA, so a compromised workflow
+# cannot ship a version on its own.
 on:
   push:
     tags: ['v*']
@@ -28,4 +32,4 @@ jobs:
       - run: npx eslint .
       # The tag must name the version package.json carries.
       - run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
-      - run: npm publish --access public
+      - run: npm stage publish --access public

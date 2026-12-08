@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Releases are staged (8 December 2026): a pushed tag stages the version on npm through trusted publishing, and the maintainer approves it with 2FA before it is public (`npm stage publish`; npm recommends this over direct publishing from a workflow).
+
 ## 0.1.1 (2 December 2026)
 
 - The npm page showed the Turkish README: the package carried both READMEs and npm picked README.tr.md. npm packs every README* at the root whatever `files` says, so the Turkish README moved to docs/README.tr.md; README.md links to it on GitHub.
